@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Usuario</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #2c3e50; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #34495e; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 15px; }
+        .btn-save { background: #3498db; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .btn-cancel { display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>✏️ Editar Usuario</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" name="nombre" value="{{ u[2] }}" required>
+            </div>
+            <div class="form-group">
+                <label>Nombre de Usuario</label>
+                <input type="text" name="username" value="{{ u[1] }}" required>
+            </div>
+            <div class="form-group">
+                <label>Rol del Sistema</label>
+                <select name="rol">
+                    <option value="trabajador" {% if u[3] == 'trabajador' %}selected{% endif %}>Trabajador</option>
+                    <option value="admin" {% if u[3] == 'admin' %}selected{% endif %}>Administrador</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-save">Guardar Cambios</button>
+            <a href="/admin/usuarios" class="btn-cancel">Cancelar y Volver</a>
+        </form>
+    </div>
+</body>
+</html>

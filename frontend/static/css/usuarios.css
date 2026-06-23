@@ -1,0 +1,242 @@
+/* ==========================================
+    ESTILOS GENERALES Y FORMULARIO DE ALTA
+   ========================================== */
+body { 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+    background-color: #f8f9fa; 
+    margin: 0; 
+    padding: 30px; 
+}
+
+.container { 
+    max-width: 900px; 
+    margin: 0 auto; 
+    background: white; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+}
+
+h2 { 
+    color: #2c3e50; 
+    margin-top: 0; 
+}
+
+.btn-back { 
+    display: inline-block; 
+    margin-bottom: 20px; 
+    color: #3498db; 
+    text-decoration: none; 
+    font-weight: bold; 
+}
+
+/* Formulario Principal de Alta (Usa Grid) */
+form { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    background: #f1f4f6; 
+    padding: 20px; 
+    border-radius: 6px; 
+    margin-bottom: 40px; 
+}
+
+.form-group { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.form-group-full { 
+    grid-column: span 2; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+label { 
+    margin-bottom: 5px; 
+    font-weight: 600; 
+    color: #34495e; 
+}
+
+input, select { 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    font-size: 15px; 
+}
+
+/* Botón del formulario de alta */
+button { 
+    background: #27ae60; 
+    color: white; 
+    padding: 12px; 
+    border: none; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    grid-column: span 2; 
+    font-size: 16px; 
+}
+
+button:hover { 
+    background: #219653; 
+}
+
+
+/* ==========================================
+    ESTILOS DE LA TABLA DE PERSONAL
+   ========================================== */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+
+th, td { 
+    padding: 12px; 
+    text-align: left; 
+    border-bottom: 1px solid #e0e0e0; 
+}
+
+th { 
+    background-color: #34495e; 
+    color: white; 
+}
+
+.status-active { 
+    color: #2ecc71; 
+    font-weight: bold; 
+}
+
+
+/* ==========================================
+    RESET PARA MINI-FORMULARIOS EN ACCIONES
+   ========================================== */
+/* Quita el fondo gris, padding y grid a los formularios dentro de las celdas */
+td form {
+    display: inline !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Estilo unificado para los botones de acción en línea */
+td .btn-inline-action {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Efecto interactivo al pasar el cursor sobre los botones de la tabla */
+td .btn-inline-action:hover {
+    transform: scale(1.1);
+    filter: brightness(0.9);
+}
+
+/* Estilo unificado para los botones de acción en línea */
+td .btn-inline-action {
+    background: none;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* Colores base y hovers específicos para cada acción */
+.btn-edit {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+}
+.btn-edit:hover {
+    background-color: #3182ce;
+    color: #ffffff;
+}
+
+.btn-suspend {
+    background-color: #fffaf0;
+    color: #dd6b20;
+}
+.btn-suspend:hover {
+    background-color: #dd6b20;
+    color: #ffffff;
+}
+
+.btn-activate {
+    background-color: #f0fff4;
+    color: #38a169;
+}
+.btn-activate:hover {
+    background-color: #38a169;
+    color: #ffffff;
+}
+
+.btn-delete {
+    background-color: #fff5f5;
+    color: #e53e3e;
+}
+.btn-delete:hover {
+    background-color: #e53e3e;
+    color: #ffffff;
+}
+
+/* Asegura que los SVGs internos hereden las transiciones */
+td .btn-inline-action svg {
+    transition: transform 0.1s ease;
+}
+td .btn-inline-action:hover svg {
+    transform: scale(1.05);
+}
+
+/* Contenedor relativo para alinear el botón del ojo */
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Forzar al input a ocupar todo el ancho disponible */
+.password-container input {
+    width: 100%;
+    padding-right: 40px; /* Espacio para que el texto no se encime con el ojo */
+    box-sizing: border-box;
+}
+
+/* Botón transparente del ojo dentro del input */
+.btn-toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #a0aec0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto !important; /* Evita que herede el ancho total de tus otros botones */
+    height: auto !important;
+}
+
+.btn-toggle-password:hover {
+    color: #4a5568;
+    background: none !important;
+}
+
+/* Clase opcional para cuando el ojo está activo */
+.btn-toggle-password.active {
+    color: #3182ce; /* Se vuelve azul cuando la contraseña es visible */
+}

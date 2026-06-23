@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestionar OLTs</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4;">
+
+    <h2>Gestionar OLTs / Routers</h2>
+    
+    <a href="/dashboard" style="text-decoration: none; color: #333; font-weight: bold;">← Volver al Dashboard</a>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div style="padding: 12px 20px; border-radius: 4px; margin-top: 15px; margin-bottom: 15px; font-weight: bold; font-size: 14px;
+                            background-color: {{ '#d4edda' if category == 'success' else '#f8d7da' }};
+                            color: {{ '#155724' if category == 'success' else '#721c24' }};
+                            border: 1px solid {{ '#c3e6cb' if category == 'success' else '#f5c6cb' }};">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; max-w-md: 500px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h3>Registrar Nueva OLT</h3>
+        <form method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+            <label>Nombre del Equipo:</label>
+            <input type="text" name="nombre" required placeholder="Ej: OLT Nodo Norte">
+            
+            <label>Dirección IP:</label>
+            <input type="text" name="ip_address" required placeholder="Ej: 192.168.100.1">
+            
+            <label>Usuario:</label>
+            <input type="text" name="usuario" required placeholder="admin">
+            
+            <label style="font-weight: bold; color: #2c3e50; margin-bottom: 5px; display: block;">Contraseña:</label>
+            <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                
+                <input type="password" id="contrasenia" name="contrasenia" required placeholder="••••••••" 
+                    style="width: 100%; padding: 10px; padding-right: 40px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                
+                <button type="button" onclick="togglePassword('contrasenia', 'eyeIcon')" 
+                        style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;">
+                    <i class="material-icons" id="eyeIcon" style="color: #718096; font-size: 20px; user-select: none;">visibility</i>
+                </button>
+            </div>
+
+            <script src="{{ url_for('static', filename='JS/olts.js') }}"></script>
+
+
+            <label>Puerto (Opcional, por defecto 22):</label>
+            <input type="number" name="puerto" placeholder="22">
+            
+            <button type="submit" style="background: #028d2c; color: black; border: none; padding: 10px; font-weight: bold; border-radius: 4px; cursor: pointer;">
+                Guardar Equipo
+            </button>
+        </form>
+    </div>
+
+    <h3>Equipos Registrados</h3>
+        <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <thead style="background: #333; color: white;">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Dirección IP</th>
+                    <th>Usuario</th>
+                    <th>Puerto</th>
+                    <th>Estado</th>
+                    <th>Acciones</th> </tr>
+            </thead>
+            <tbody>
+                {% for olt in lista_olts %}
+                <tr>
+                    <td>{{ olt[0] }}</td>
+                    <td>{{ olt[1] }}</td>
+                    <td>{{ olt[2] }}</td>
+                    <td>{{ olt[3] }}</td>
+                    <td>{{ olt[4] }}</td>
+                    <td>
+                        <span style="padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px;
+                                    background-color: {{ '#d4edda' if olt[5] else '#f8d7da' }};
+                                    color: {{ '#155724' if olt[5] else '#721c24' }};">
+                            {{ "Activo" if olt[5] else "Inactivo" }}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 5px; align-items: center;">
+                            <form action="/admin/olts/cambiar_estado/{{ olt[0] }}" method="POST" style="margin: 0;">
+                                {% if olt[5] %}
+                                    <button type="submit" style="background: #e65100; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px;">
+                                        Desactivar
+                                    </button>
+                                {% else %}
+                                    <button type="submit" style="background: #028d2c; color: black; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px;">
+                                        Activar
+                                    </button>
+                                {% endif %}
+                            </form>
+                            <form action="/admin/olts/eliminar/{{ olt[0] }}" method="POST" style="margin: 0;">
+                                <button type="submit" style="background: #e65100; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 12px;">
+                                    Eliminar
+                                </button>
+                            </form>
+
+                            <a href="/admin/olts/editar/{{ olt[0] }}" style="background: #2b6cb0; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 12px; display: inline-block;">
+                                Editar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; color: gray;">No hay OLTs registradas aún.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    <br>
+</body>
+</html>

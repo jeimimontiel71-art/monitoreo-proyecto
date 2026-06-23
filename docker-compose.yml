@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # 1. El Dashboard (Flask)
+  web:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    command: python app.py
+    container_name: dashboard_web
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    networks:
+      - mon-network
+    depends_on:
+      - db
+
+  # 2. El recolector (script de fondo)
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: python backend/API_PRUEBA2.PY
+    container_name: script_recolector
+    restart: always
+    volumes:
+      - .:/app
+    networks:
+      - mon-network
+    depends_on:
+      - db
+
+  # 3. La base de datos
+  db:
+    image: postgres:17-alpine
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: jeimi
+      POSTGRES_PASSWORD: montiel18
+      POSTGRES_DB: isp_db
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    networks:
+      - mon-network
+
+networks:
+  mon-network:
+    driver: bridge
